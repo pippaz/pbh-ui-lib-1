@@ -1,0 +1,37 @@
+{
+  "name": "@pbh/web-ui-lib",
+  "version": "20.1.0",
+  "description": "Company-agnostic Angular components, authentication and dynamic forms.",
+  "license": "MIT",
+  "dependencies": {
+    "@azure/msal-angular": "^4.1.1",
+    "@azure/msal-browser": "^4.30.0",
+    "tslib": "^2.3.0"
+  },
+  "peerDependencies": {
+    "@angular/common": "^20.3.36",
+    "@angular/core": "^20.3.36",
+    "@angular/forms": "^20.3.36",
+    "@angular/router": "^20.3.36",
+    "@angular/platform-browser": "^20.3.36",
+    "primeng": "^20.4.0",
+    "@primeuix/themes": "^1.2.3",
+    "rxjs": "~7.8.0",
+    "signature_pad": "^5.1.8",
+    "@microsoft/mgt": "^4.6.0",
+    "crypto-js": "^4.2.0",
+    "@microsoft/signalr": "^9.0.19",
+    "@ngx-formly/core": "^8.1.0",
+    "@ngx-formly/primeng": "^8.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@microsoft/mgt": { "optional": true }
+  },
+  "exports": {
+    "./styles": {
+      "style": "./lib/assets/styles/index.css",
+      "default": "./lib/assets/styles/index.css"
+    }
+  },
+  "sideEffects": ["**/*.css"]
+}
