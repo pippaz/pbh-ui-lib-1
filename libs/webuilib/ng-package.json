@@ -1,0 +1,13 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/libs/webuilib",
+  "assets": [
+    { "input": ".generated/styles", "glob": "**/*.css", "output": "lib/assets/styles" },
+    "README.md",
+    { "input": ".generated", "glob": "LICENSE", "output": "." }
+  ],
+  "allowedNonPeerDependencies": ["@azure/msal-angular", "@azure/msal-browser", "tslib"],
+  "lib": {
+    "entryFile": "src/index.ts"
+  }
+}

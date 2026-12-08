@@ -1,0 +1,10 @@
+<pbh-page>
+  <h1 header>PBH Web UI Library</h1>
+  <pbh-card title="Component showcase">
+    <p>Company-agnostic Angular 20 components and services.</p>
+    <pbh-input-toggle label="Notifications" [formControl]="notifications" />
+    <pbh-button (click)="actions = actions + 1">Try an action</pbh-button>
+    <p aria-live="polite">Actions: {{ actions }}</p>
+  </pbh-card>
+  <router-outlet />
+</pbh-page>

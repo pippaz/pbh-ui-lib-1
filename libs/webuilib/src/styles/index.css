@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --pbh-surface: #ffffff;
+  --pbh-text: #111827;
+  --pbh-border: #d1d5db;
+  --pbh-primary: #1d4ed8;
+  --pbh-primary-contrast: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --pbh-surface: #111827;
+  --pbh-text: #f9fafb;
+  --pbh-border: #6b7280;
+  --pbh-primary: #93c5fd;
+  --pbh-primary-contrast: #111827;
+}
+
+@layer base {
+  body {
+    background: var(--pbh-surface);
+    color: var(--pbh-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pbh-primary);
+    outline-offset: 2px;
+  }
+}

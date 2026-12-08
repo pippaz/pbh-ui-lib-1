@@ -1,0 +1,91 @@
+{
+  "name": "webuilib",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/webuilib/src",
+  "prefix": "pbh",
+  "projectType": "library",
+  "release": {
+    "version": {
+      "manifestRootsToUpdate": ["dist/{projectRoot}"],
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
+    }
+  },
+  "tags": [],
+  "targets": {
+    "build": {
+      "dependsOn": ["styles"],
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "project": "libs/webuilib/ng-package.json",
+        "tsConfig": "libs/webuilib/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/webuilib/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      },
+      "defaultConfiguration": "production"
+    },
+    "styles": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/src/styles/**", "{workspaceRoot}/tailwind.config.js", "{workspaceRoot}/package-lock.json", "{workspaceRoot}/LICENSE", "{projectRoot}/src/lib/components/**"],
+      "outputs": ["{projectRoot}/.generated"],
+      "options": {
+        "command": "tailwindcss -c tailwind.config.js -i libs/webuilib/src/styles/index.css -o libs/webuilib/.generated/styles/index.css --minify && cp LICENSE libs/webuilib/.generated/LICENSE"
+      }
+    },
+    "nx-release-publish": {
+      "options": {
+        "packageRoot": "dist/{projectRoot}"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/webuilib/jest.config.ts",
+        "tsConfig": "libs/webuilib/tsconfig.spec.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "storybook": {
+      "dependsOn": ["styles"],
+      "executor": "@storybook/angular:start-storybook",
+      "options": {
+        "port": 6006,
+        "styles": ["libs/webuilib/.generated/styles/index.css"],
+        "configDir": "libs/webuilib/.storybook",
+        "browserTarget": "webuilib:build-storybook",
+        "compodoc": false
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      }
+    },
+    "build-storybook": {
+      "dependsOn": ["styles"],
+      "executor": "@storybook/angular:build-storybook",
+      "outputs": ["{options.outputDir}"],
+      "options": {
+        "outputDir": "dist/storybook/webuilib",
+        "styles": ["libs/webuilib/.generated/styles/index.css"],
+        "configDir": "libs/webuilib/.storybook",
+        "browserTarget": "webuilib:build-storybook",
+        "compodoc": false
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      }
+    }
+  }
+}
