@@ -2,6 +2,7 @@
   "name": "@pbh-web-ui-lib20/source",
   "version": "20.1.0",
   "license": "MIT",
+  "engines": { "node": "^22.22.3 || ^24.15" },
   "scripts": {
     "build": "nx build webuilib",
     "test": "nx test webuilib",
