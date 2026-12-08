@@ -75,6 +75,8 @@ const authConfig: AuthConfig = {
     scopes: ['api://your-api/access'],
     redirectUri: 'https://app.example.com',
     graphApi: 'https://graph.microsoft.com/v1.0',
+    graphScopes: ['User.Read'],
+    cacheLocation: 'sessionStorage',
     domainWildcard: 'https://*.example.com',
   },
 };
@@ -91,9 +93,13 @@ readonly signals for user, roles, permissions, and authentication state.
   receive API credentials. MSAL additionally supports the explicitly configured Graph
   endpoint. Protocol-relative and third-party URLs never receive API credentials.
 - `domainWildcard` is a UI hint, not a credential allowlist.
-- Tokens default to memory storage. API persistence requires explicitly selecting
+- API tokens default to memory storage. API persistence requires explicitly selecting
   `persistence: 'localStorage'`. Optional encryption only obfuscates browser data:
   a key delivered to a browser is not secret and does not protect against XSS.
+- MSAL defaults to session storage so redirect login survives navigation and reload.
+  Set `msalConfig.cacheLocation` explicitly to `memoryStorage` or `localStorage`
+  if required. Memory caching does not survive reload; browser persistence is
+  accessible to same-origin scripts and must not be treated as an XSS defense.
 - Authentication guards and client-side roles are UI controls, not authorization
   boundaries. The server must enforce authorization and validate tokens.
 - Account linking is opt-in through the interceptor's callback token; arbitrary
@@ -142,7 +148,10 @@ Use them with ReactiveFormsModule and `[formControl]` or `formControlName`.
 Supply organization, region, and user options from your application; asynchronous
 data can be delivered through Angular's async pipe.
 Signature capture uses `signature_pad` and releases its canvas/event resources.
-Document viewing accepts document blobs without bypassing Angular URL sanitization.
+Document viewing previews raster images and plain text/JSON without bypassing Angular
+URL sanitization. Other formats, including PDF, remain download-only. File selection
+emits the selected file for the host application to upload and validate; the library
+does not assume an upload endpoint.
 
 ## Formly
 

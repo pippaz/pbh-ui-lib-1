@@ -8,6 +8,7 @@
   --pbh-text: #111827;
   --pbh-border: #d1d5db;
   --pbh-primary: #1d4ed8;
+  --pbh-primary-contrast: #ffffff;
 }
 
 .dark {
@@ -16,6 +17,7 @@
   --pbh-text: #f9fafb;
   --pbh-border: #6b7280;
   --pbh-primary: #93c5fd;
+  --pbh-primary-contrast: #111827;
 }
 
 @layer base {

@@ -177,8 +177,11 @@ describe('optional HTTP error callbacks', () => {
       ] });
       TestBed.inject(HttpClient).get('https://api.example.test/api/graph/me').subscribe();
       const controller = TestBed.inject(HttpTestingController);
-      expect(controller.expectOne('https://api.example.test/api/graph/me').request.headers.has('Authorization')).toBe(false);
+      const request = controller.expectOne('https://api.example.test/api/graph/me');
+      expect(request.request.headers.has('Authorization')).toBe(false);
       expect(getAccessToken).not.toHaveBeenCalled();
+      request.flush({});
+      controller.verify();
     });
   });
 });

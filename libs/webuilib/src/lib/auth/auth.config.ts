@@ -29,6 +29,8 @@ export interface MsalAuthConfig extends BaseAuthConfig {
     graphApi?: string;
     /** Explicit Graph scopes; without these the Graph endpoint is not authenticated. */
     graphScopes?: string[];
+    /** Defaults to sessionStorage so redirect login survives a page reload. */
+    cacheLocation?: 'memoryStorage' | 'sessionStorage' | 'localStorage';
     /** Optional UI hint only; never used as a credential destination allowlist. */
     domainWildcard?: string;
     redirectUri?: string;
@@ -62,6 +64,10 @@ export function validateAuthConfig(config: AuthConfig): AuthConfig {
     }
   } else {
     if (!config.msalConfig?.clientId || !config.msalConfig.scopes?.length) throw new Error('MSAL clientId and scopes are required.');
+    if (config.msalConfig.cacheLocation !== undefined &&
+      !['memoryStorage', 'sessionStorage', 'localStorage'].includes(config.msalConfig.cacheLocation)) {
+      throw new Error('Invalid MSAL cacheLocation.');
+    }
     if (config.msalConfig.graphScopes && (!config.msalConfig.graphScopes.length ||
       config.msalConfig.graphScopes.some(scope => typeof scope !== 'string' || !scope.trim()))) {
       throw new Error('graphScopes must contain non-empty scopes.');

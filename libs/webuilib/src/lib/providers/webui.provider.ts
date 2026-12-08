@@ -25,7 +25,7 @@ export function providePbhWebUiLib(authConfig: AuthConfig): EnvironmentProviders
           authority: authConfig.msalConfig.authority,
           ...(authConfig.msalConfig.redirectUri ? { redirectUri: authConfig.msalConfig.redirectUri } : {}),
         },
-        cache: { cacheLocation: 'memoryStorage' },
+        cache: { cacheLocation: authConfig.msalConfig.cacheLocation ?? 'sessionStorage' },
         system: { allowPlatformBroker: false },
       }),
     }] : []),

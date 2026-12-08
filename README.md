@@ -32,6 +32,7 @@ The showcase runs on port 4200; Storybook runs on port 6006.
 - `libs/webuilib/.storybook`: component stories and configuration.
 
 See [consumer setup and API documentation](libs/webuilib/README.md).
+Release notes are recorded in [CHANGELOG.md](CHANGELOG.md).
 Build output is `dist/libs/webuilib`; generated assets and dependencies are ignored.
 The package has not been published by this implementation. Registry publishing,
 release tagging, and GitHub releases require maintainer approval and credentials.

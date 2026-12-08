@@ -10,6 +10,13 @@ export default [
         'error',
         {
           ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}'],
+          ignoredDependencies: [
+            '@azure/msal-angular',
+            'tslib',
+            '@angular/platform-browser',
+            '@microsoft/mgt',
+            '@ngx-formly/primeng',
+          ],
         },
       ],
     },
